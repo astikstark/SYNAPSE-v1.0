@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+*.db
+.pytest_cache/
+.synapse_chroma/
+frontend/node_modules/
+local_agent/
+tests/
+docs/
+infrastructure/
+scripts/
+docker-compose*.yml
+LAUNCH_SYNAPSE.bat
+.env
+.env.local
+*.tmp

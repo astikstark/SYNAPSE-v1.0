@@ -1,0 +1,17 @@
+.env
+.env.local
+.env.*.local
+!.env.example
+.vercel/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.tmp
+*.log
+.pytest_cache/
+.synapse_chroma/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/

@@ -1,0 +1,81 @@
+@import '@xyflow/react/dist/style.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --bg-primary: #05080d;
+  --bg-secondary: #0a111b;
+  --bg-panel: #0d1723;
+  --accent-cyan: #00d9ff;
+  --accent-blue: #168bff;
+  --status-success: #00e5a8;
+  --status-warning: #ffb547;
+  --status-critical: #ff455c;
+  --text-primary: #e8f4ff;
+  --text-secondary: #8196aa;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: #05080d;
+  color: #e8f4ff;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+.hud-panel {
+  background: rgba(13, 23, 35, 0.86);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 217, 255, 0.16);
+  box-shadow: 0 0 24px rgba(0, 217, 255, 0.06);
+}
+
+.hud-panel-bright {
+  background: rgba(13, 23, 35, 0.92);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(0, 217, 255, 0.34);
+  box-shadow: 0 0 28px rgba(0, 217, 255, 0.14);
+}
+
+.hud-grid-bg {
+  background-image:
+    linear-gradient(rgba(0, 217, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 217, 255, 0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Custom sleek cybernetic scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #05080d;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.25);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.48);
+}
+
+/* React Flow dark overrides */
+.react-flow__controls-button {
+  background: #0d1723 !important;
+  border-color: rgba(0, 217, 255, 0.2) !important;
+  color: #e8f4ff !important;
+  fill: #e8f4ff !important;
+}
+.react-flow__node-default {
+  background: #0d1723 !important;
+  color: #e8f4ff !important;
+  border: 1px solid rgba(0, 217, 255, 0.35) !important;
+  border-radius: 8px !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: 11px !important;
+}
