@@ -1,10 +1,6 @@
 # SYNAPSE v1.0
 
-> *"One Intelligence. Infinite Connections."* — *"Your Digital World, Under One Intelligence."*
-
-SYNAPSE v1.0 is a Windows-first, Cloud + Local Hybrid Universal Intelligence & Autonomous Automation Platform combining a cybernetic React HUD, a FastAPI + LangGraph orchestration core, 8 specialized zero-trust agents, 10 application integration plugins, 4-layer hybrid memory, and a Windows host telemetry/automation service (`local_agent`).
-
----
+SYNAPSE is a Windows-focused assistant and task-automation app that runs with cloud models, local Ollama models, or both. It combines a React frontend, a FastAPI and LangGraph backend, 8 domain agents, 10 app integration plugins, 4-layer memory, and a Windows `local_agent` service for system stats and local commands.
 
 ## Architecture Overview
 
@@ -12,10 +8,10 @@ SYNAPSE v1.0 is a Windows-first, Cloud + Local Hybrid Universal Intelligence & A
 React 18 HUD (Vite + Tailwind + Three.js + React Flow + Recharts)
         │  REST (/api/*) + WebSockets (/ws/events, /ws/agents, /ws/system)
         ▼
-FastAPI Backend Core (JWT Auth, Fernet Vault, PermissionEngine, PromptGuard)
+FastAPI Backend (JWT Auth, Fernet Vault, PermissionEngine, PromptGuard)
   ├── Intelligence Engine (ModelRouter: Gemini / OpenAI / Anthropic / Ollama)
-  ├── LangGraph Master Orchestrator (8 Specialized Agents + Human Approval Interrupts)
-  ├── 4-Layer Hybrid Memory (Short-Term Redis, Long-Term Postgres, Semantic ChromaDB, Procedural)
+  ├── LangGraph Orchestrator (8 Specialized Agents + Approval Interrupts)
+  ├── 4-Layer Memory (Short-Term Redis, Long-Term Postgres, Semantic ChromaDB, Procedural)
   ├── Automation Studio & Celery Beat/Worker Scheduler
   └── PluginRegistry (Gmail, Calendar, Drive, GitHub, Notion, Spotify, Slack, Discord, Outlook, OneDrive)
         │  Authenticated HTTP + Telemetry Push (X-Synapse-Agent-Token)
@@ -23,25 +19,26 @@ FastAPI Backend Core (JWT Auth, Fernet Vault, PermissionEngine, PromptGuard)
 Windows Local Agent (psutil, pynvml GPU/VRAM, watchdog, Document/OCR, Risk-Gated Commands, Voice Pipeline)
 ```
 
----
+## Quick Launch (Windows)
 
-## Instant Website Mode (1-Click Launch)
+Double-click `LAUNCH_SYNAPSE.bat` or run:
 
-Double-click **`LAUNCH_SYNAPSE.bat`** (or run `powershell -ExecutionPolicy Bypass -File .\scripts\launch_hud.ps1`).  
-It starts the Windows `local_agent`, starts the FastAPI core serving the compiled React HUD directly at **`http://127.0.0.1:8000`**, and opens SYNAPSE in your default browser with instant local HUD session entry.
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\launch_hud.ps1
+```
 
----
+This starts `local_agent`, launches the FastAPI server with the built React frontend at `http://127.0.0.1:8000`, and opens it in your default browser.
 
-## Quick Start (Local Windows Development)
+## Local Development Setup
 
-### 1. Environment Setup
-Copy `.env.example` to `.env` or run `scripts/deploy_windows.ps1 -LocalOnly` to auto-generate strong `JWT_SECRET_KEY`, `FERNET_ENCRYPTION_KEY`, and `LOCAL_AGENT_TOKEN` secrets.
+### 1. Environment Variables
+Copy `.env.example` to `.env`, or run `scripts/deploy_windows.ps1 -LocalOnly` to generate `JWT_SECRET_KEY`, `FERNET_ENCRYPTION_KEY`, and `LOCAL_AGENT_TOKEN`.
 
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### 2. Backend & Local Agent Setup
+### 2. Backend & Local Agent
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r local_agent/requirements.txt
@@ -58,19 +55,18 @@ Start the FastAPI Backend (Terminal 2):
 .\.venv\Scripts\python.exe -m uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-### 3. Frontend HUD Setup (Terminal 3)
+### 3. Frontend (Terminal 3)
 ```powershell
 cd frontend
 npm.cmd install
 npm.cmd run dev
 ```
-Open `http://localhost:5173`. Authenticate with the operator credentials from `.env` (`BOOTSTRAP_ADMIN_USERNAME` / `BOOTSTRAP_ADMIN_PASSWORD`).
 
----
+Open `http://localhost:5173` and sign in using `BOOTSTRAP_ADMIN_USERNAME` and `BOOTSTRAP_ADMIN_PASSWORD` from `.env`.
 
-## Containerized Deployment (Docker Compose)
+## Docker Compose
 
-Development stack (PostgreSQL 16, Redis, ChromaDB, FastAPI, Celery Worker/Beat, Vite HUD):
+Development stack (PostgreSQL 16, Redis, ChromaDB, FastAPI, Celery Worker/Beat, Vite frontend):
 ```powershell
 docker compose up -d --build
 docker compose exec backend alembic -c backend/alembic.ini upgrade head
@@ -81,32 +77,30 @@ Production stack (Gunicorn + Uvicorn workers, Nginx reverse proxy on port 80):
 docker compose -f docker-compose.prod.yml up -d --build
 ```
 
-Automated Windows deployment & smoke test:
+Automated Windows deployment script:
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\deploy_windows.ps1
 ```
 
----
+## Tests & Checks
 
-## Verification & Testing
+Backend tests (`pytest`):
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests -v
+```
 
-- **Backend tests (`pytest`)**:
-  ```powershell
-  .\.venv\Scripts\python.exe -m pytest tests -v
-  ```
-- **Frontend typecheck, Vitest, and production build**:
-  ```powershell
-  cd frontend
-  npx.cmd tsc --noEmit
-  npm.cmd test
-  npm.cmd run build
-  ```
-- **Live end-to-end smoke check**:
-  ```powershell
-  .\.venv\Scripts\python.exe scripts/smoke_test.py
-  ```
+Frontend typecheck, unit tests, and build:
+```powershell
+cd frontend
+npx.cmd tsc --noEmit
+npm.cmd test
+npm.cmd run build
+```
 
----
+End-to-end smoke check:
+```powershell
+.\.venv\Scripts\python.exe scripts/smoke_test.py
+```
 
 ## Documentation
 - [System Architecture & Security Model](docs/ARCHITECTURE.md)
